@@ -49,5 +49,13 @@ app.MapControllerRoute(
 // enable attribute-routed API controllers
 app.MapControllers();
 
+// Development-only seeding block
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await StudentSeeder.SeedAsync(db);
+}
+
 // start application
 app.Run();
