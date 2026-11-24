@@ -12,11 +12,11 @@ namespace StudentInformationSystem.Controllers
 
         public async Task<IActionResult> Profile(string? nim)
         {
-            var student = string.IsNullOrWhiteSpace(nim)
-                ? await _db.Students.AsNoTracking().OrderBy(s => s.Id).FirstOrDefaultAsync()
-                : await _db.Students.AsNoTracking().FirstOrDefaultAsync(s => s.NIM == nim);
-
-            return student is null ? NotFound() : View(student);
+            nim ??= "2581001";
+            var student = await _db.Students.AsNoTracking()
+                .FirstOrDefaultAsync(s => s.NIM == nim);
+            if (student is null) return NotFound();
+            return View(student);
         }
     }
 }

@@ -10,14 +10,10 @@ namespace StudentInformationSystem.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<Student>(entity =>
-            {
-                entity.HasKey(s => s.Id);
-                entity.HasIndex(s => s.NIM).IsUnique();
-                entity.Property(s => s.NIM).HasMaxLength(20).IsRequired();
-                entity.Property(s => s.Name).HasMaxLength(120).IsRequired();
-                entity.Property(s => s.Major).HasMaxLength(100).IsRequired();
-            });
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<Student>()
+                .HasIndex(s => s.NIM)
+                .IsUnique();
         }
     }
 }
